@@ -1,0 +1,240 @@
+
+   /*      const payload={
+  "categories": [
+    {
+      "uuid": "cat-eb2c0bb5-adc4-4f01-9dd6-0610d79f118f",
+      "title": "qq",
+      "icon_key": "",
+      "image_url": "",
+      "subcategories": [
+        {
+          "uuid": "sub-89589d5b-a77a-44fe-bde0-48fcad961308",
+          "title": "qq",
+          "items": [
+    {
+      uuid: "item-.22",
+      title: "3434",
+      description: "34343wkywgc eufcg eucv eucv ejucveuoyc vwuhxb ewixb eyiocouevxwsjbnx ;jcp uiegc ievbchevcb evcyvcbcnw  oiug ci34gc ;kb ;bg'oiyf",
+      main_image_url: "",
+      badges: [
+        { type: "isNew", value: true },
+        { type: "offer", value: true, percent: 23 }
+      ],
+      is_active: 1,
+      display_order: 0,
+      types: [
+        {
+          uuid: "type-...",
+          title: "1112",
+          backColor: 4292288544,
+          textColor: 4292927712
+        }
+      ],
+      prices: [
+        {
+          uuid: "price-...",
+          label: "1111",
+          amount: 12121
+        }
+      ],
+      images: ['images/category/custom_cat.jpg','images/category/custom_cat.jpg']
+    },
+    {
+      uuid: "item-...",
+      title: "3434",
+      description: "34343",
+      main_image_url: "",
+      badges: [
+        { type: "isNew", value: true },
+        { type: "offer", value: true, percent: 23 }
+      ],
+      is_active: 1,
+      display_order: 0,
+      types: [
+        {
+          uuid: "type-...",
+          title: "1112",
+          backColor: 4292288544,
+          textColor: 4292927712
+        },
+        {
+          uuid: "type-...",
+          title: "1112",
+          backColor: 4292288544,
+          textColor: 4292927712
+        }
+      ],
+      prices: [
+        {
+          uuid: "price-...",
+          label: "1111",
+          amount: 12121
+        },
+        {
+          uuid: "price-...",
+          label: "1111",
+          amount: 12121
+        }
+      ],
+      images: []
+    }
+  ]
+        },
+        {
+          "uuid": "sub-89589d5b-a77a-44fe-bde0-48fcad961308",
+          "title": "qq2",
+          "items": [
+    {
+      uuid: "item-...",
+      title: "aa",
+      description: "aa",
+      main_image_url: "",
+      badges: [
+        { type: "isNew", value: true },
+        { type: "offer", value: true, percent: 23 }
+      ],
+      is_active: 1,
+      display_order: 0,
+      types: [
+        {
+          uuid: "type-...",
+          title: "1112",
+          backColor: 4292288544,
+          textColor: 4292927712
+        }
+      ],
+      prices: [
+        {
+          uuid: "price-...",
+          label: "1111",
+          amount: 12121
+        }
+      ],
+      images: []
+    },
+    {
+      uuid: "item-...",
+      title: "aa",
+      description: "aa",
+      main_image_url: "",
+      badges: [
+        { type: "isNew", value: true },
+        { type: "offer", value: true, percent: 23 }
+      ],
+      is_active: 1,
+      display_order: 0,
+      types: [
+        {
+          uuid: "type-...",
+          title: "1112",
+          backColor: 4292288544,
+          textColor: 4292927712
+        }
+      ],
+      prices: [
+        {
+          uuid: "price-...",
+          label: "1111",
+          amount: 12121
+        }
+      ],
+      images: []
+    }
+  ]
+        }
+      ]
+    }
+  ],
+  "logo": "",
+  "design": {
+    "primary-color": 4294941081,
+    "secondary-color": 4292203989,
+    "title-color": 4283190348,
+    "text-color": 4279887450
+  },
+  "name": "",
+  "status": "inactive",
+  "main_lang": "121212",
+  "currency": "usd",
+  "feedback": true,
+  "openclose": {
+    "enabled": true,
+    "hours": [
+      {
+        "day": "Monday",
+        "from": "10:56 AM",
+        "to": "10:56 AM"
+      },
+      {
+        "day": "Tuesday",
+        "from": "10:56 AM",
+        "to": "10:56 AM"
+      },
+      {
+        "day": "Wednesday",
+        "from": "10:56 AM",
+        "to": "10:56 AM"
+      },
+      {
+        "day": "Thursday",
+        "from": "10:56 AM",
+        "to": "10:56 AM"
+      },
+      {
+        "day": "Friday",
+        "from": "10:56 AM",
+        "to": "10:56 AM"
+      },
+      {
+        "day": "Saturday",
+        "from": "10:56 AM",
+        "to": "10:56 AM"
+      },
+      {
+        "day": "Sunday",
+        "from": null,
+        "to": null
+      }
+    ]
+  },
+  "country-branch": {
+    "enabled": true,
+    "countries": [
+      {
+        "country_name": "Lebanon",
+        "branches": [
+          {
+            "branch_name": "aley",
+            "branch_link": "11"
+          },
+          {
+            "branch_name": "beirut",
+            "branch_link": "11"
+          }
+        ]
+      },
+      {
+        "country_name": "22",
+        "branches": [
+          {
+            "branch_name": "1212",
+            "branch_link": "122"
+          }
+        ]
+      }
+    ]
+  },
+  "social_media": {
+    "enabled": true,
+    "media": [
+      {
+        "icon": "",
+        "url": "1212"
+      },
+      {
+        "icon": "",
+        "url": "2221"
+      }
+    ]
+  }
+} */
