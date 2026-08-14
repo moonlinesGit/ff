@@ -1,0 +1,37 @@
+We should install redis server in the VPS and link it with the code
+
+add the express validator in each router
+
+
+check if user is on phone or site to send the token using res.status or not
+fetch('/api/verify-otp', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'x-client-type': 'web'//or app
+  },
+  body: JSON.stringify({ otp, verificationId, deviceName })
+})
+
+
+WHEN page loaded run the auth, then add the id in the redis or local storage, and then after calling the id we will switch the req.user.id by the localstorage.get
+
+add packages getter and setter, and packages check if the service have the right info linked with service_plans in superAdminController.js
+
+add the stripe cancel plan logic
+add the stripe upgrade plan and show accessible plans to upgrade
+
+change the is_admin logic (where when the users makes a purchase means he will get seen as an admin)
+
+when user makes a payment and its successful, it will add a tuple of his name id, admin type in the sunscribedservice_users table (if this service have accept_employees = 1)
+
+CHECK moonlinksagency@gmail.com CHATGPT
+
+STRIPE: When payement done add a tuple in menu table (moonlinks_menu database) inactive tuple of the user id
+add a stripe payment middleware to check if user is subscribed and valid before publishing accepted
+
+MENU GENERATOR: cronjob monthly to delete the images that are not used in menu/uploads/ using the database: moonlinks_menu table: menu_snapshots column: payload (using searched_before is 0)
+
+changed package logic, where each package contains a set of services, when subscribed to it we will add new subscribedservices row for each of those
+
+Batching Inserts for Improved Database Performance : Controllers/menuController.js : addToQueryFct()
