@@ -1,6 +1,135 @@
 document.addEventListener('DOMContentLoaded', () => {
         const content=JSON.parse(localStorage.getItem('menu_payload'))
-          const params = new URLSearchParams(window.location.search);
+
+ function getInitialLanguage(content) {
+        const saved = localStorage.getItem("selected_lang");
+        if (saved) return saved;
+        
+        const first = Object.values(content.languages).find(l => l.active);
+        return first?.code || "en";
+    }
+    
+    function ensureTranslateContainer() {
+        if (!document.getElementById("google_translate_element")) {
+            const el = document.createElement("div");
+            el.id = "google_translate_element";
+            el.style.display = "none";
+            document.body.appendChild(el);
+        }
+    }
+    
+    function loadGoogleTranslate(initialLang, content) {
+        return new Promise((resolve) => {
+            if (window.google && window.google.translate) {
+                resolve();
+                return;
+            }
+            
+            window.googleTranslateElementInit = function () {
+                new google.translate.TranslateElement(
+                    {
+                        pageLanguage: initialLang,
+                        includedLanguages: Object.values(content.languages)
+                            .map(l => l.code)
+                            .join(","),
+                        autoDisplay: false
+                    },
+                    "google_translate_element"
+                );
+                
+                resolve();
+            };
+            
+            const script = document.createElement("script");
+            script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+            script.async = true;
+            document.body.appendChild(script);
+        });
+    }
+    
+    function getGoogleSelect() {
+        return document.querySelector(".goog-te-combo");
+    }
+    
+    function waitForGoogleSelect(callback) {
+        const interval = setInterval(() => {
+            const select = getGoogleSelect();
+            if (select && select.options.length > 1) {
+                clearInterval(interval);
+                callback(select);
+            }
+        }, 100);
+    }
+    
+    function changeLanguage(langCode) {
+        const apply = (select) => {
+            select.value = langCode;
+            select.dispatchEvent(new Event("change"));
+            localStorage.setItem("selected_lang", langCode);
+            
+            const btn = document.getElementById("current-lang");
+            /* if (btn) {
+                btn.innerText = langCode.toUpperCase() + " ▼";
+            } */
+        };
+        
+        const select = getGoogleSelect();
+        if (select) {
+            apply(select);
+        } else {
+            waitForGoogleSelect(apply);
+        }
+    }
+    
+    function buildLanguageUI(content, initialLang) {
+        if (document.getElementById("lang-switcher")) return;
+        
+        const wrapper = document.createElement("div");
+        wrapper.id = "lang-switcher";
+        
+        wrapper.innerHTML = `
+            <button id="current-lang">Language ▼</button>
+            <div id="lang-menu" style="display:none;"></div>
+        `;
+        
+        document.body.appendChild(wrapper);
+        
+        const menu = document.getElementById("lang-menu");
+        const button = document.getElementById("current-lang");
+        
+        Object.values(content.languages).forEach((lang) => {
+            if (!lang.active) return;
+            
+            const btn = document.createElement("button");
+            btn.innerText = lang.name;
+            btn.onclick = () => changeLanguage(lang.code);
+            menu.appendChild(btn);
+        });
+        
+        button.onclick = () => {
+            menu.style.display = menu.style.display === "block" ? "none" : "block";
+        };
+    }
+    
+    // Initialize language system if multiple languages exist
+    if (content.languages && Object.keys(content.languages).length > 1) {
+        ensureTranslateContainer();
+        const initialLang = content.languages.lang0.code;
+        
+        loadGoogleTranslate(initialLang, content).then(() => {
+            waitForGoogleSelect(() => {
+                buildLanguageUI(content, initialLang);
+                // CRITICAL: Apply the saved language after UI is built
+                const savedLang = localStorage.getItem("selected_lang");
+                if (savedLang && savedLang !== initialLang) {
+                    changeLanguage(savedLang);
+                }
+            });
+        });
+    }
+
+        
+  const params = new URLSearchParams(window.location.search);
   const categoryUuid = params.get('uuid');
           const categoryA=content.categories.find(c=>c.uuid===categoryUuid)
           document.querySelector('#title').innerText=`${categoryA.title} | MOON LINKS`
@@ -102,7 +231,7 @@ const root = document.documentElement;
      item.classList.add('swiper-slide')
      item.onclick = () => {
        window.location.href = `menu?uuid=${category.uuid}`;
-     };console.log(category.image_url)
+     };
      if(category.uuid===categoryUuid){item.classList.add('cat-active')}
      let url
      if(category.image_url!='' && category.image_url!=null){
@@ -135,7 +264,7 @@ const root = document.documentElement;
      item.appendChild(div)
      categorySwiper.appendChild(item)
       requestAnimationFrame(() => {
-        new Swiper('.category-swiper', {
+        const categorySwiper =new Swiper('.category-swiper', {
             slidesPerView: 4,
             spaceBetween: 10,
             freeMode: true,
@@ -150,6 +279,11 @@ const root = document.documentElement;
               },
             }
         });
+    const slides = document.querySelectorAll('.category-swiper .swiper-slide');
+    const activeIndex = Array.from(slides).findIndex(s => s.classList.contains('cat-active'));
+    if (activeIndex > 0) {
+        categorySwiper.slideTo(activeIndex, 0); 
+    }
     });
   }
  const itemsContainer = document.querySelector('.items');
@@ -500,9 +634,9 @@ allSlide.onclick = () => {
   // Loop through each subcategory
   category.subcategories.forEach(sub => {
     // Subcategory title
-    const h2 = document.createElement('h2');
-    h2.innerText = sub.title;
-    items.appendChild(h2);
+    const h3 = document.createElement('h3');
+    h3.innerText = sub.title;
+    items.appendChild(h3);
 
     // Render each item individually
     sub.items
@@ -799,8 +933,12 @@ let totalQuantity=0;
         <button data-item-index="${itemIndex}" class="inc">+</button>
       </div>
       <p>Total: ${selectedPrice.amount * item.qty} ${cart.currency}</p>
-    `;
-
+      `;
+const btn = document.createElement('button');
+btn.textContent = 'Duplicate [+]';
+btn.classList.add('dup');
+btn.addEventListener('click', (e) => {e.stopPropagation();duplicateItem(item)});
+row.appendChild(btn);
     container.appendChild(row);
   });
 
@@ -818,7 +956,21 @@ let totalQuantity=0;
 
   cartBtn.setAttribute('data-count', totalQuantity);
 }
-
+function duplicateItem(item){
+  const cart=getCart()
+   cart.items.push({
+      uuid: item.uuid,
+      title: item.title,
+      prices: item.prices,
+      selectedPriceIndex: 0,
+      qty: 1,
+      image: item.image
+        ? `${item.image}`
+        : `https://api.moonlinks.me${content['logo']}`
+    });
+  saveCart(cart);
+  renderCart();
+}
 function bindQtyButtons() {
   document.querySelectorAll('.inc').forEach(btn => {
     btn.onclick = (e) => {
@@ -848,7 +1000,6 @@ function bindPriceRadios() {
     };
   });
 }
-
 
 function updateQty(itemIndex, delta) {
   const cart = getCart();

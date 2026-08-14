@@ -1,0 +1,123 @@
+body{background-color: var(--primary-color);font-family: Montserrat;margin: 0 0 5vh 0;overflow-x: hidden;}
+a{text-decoration: none;}
+a:active {
+  -webkit-tap-highlight-color: #fff0;
+}
+#lang-switcher button{background-color: var(--primary-color);color: var(--secondary-color);border: 1px solid var(--secondary-color);border-radius: 10px;}
+#lang-menu button {display: block;margin-top: .5vh;}
+.bio-text{color: var(--title-color);padding: 0 10% 8%;text-align: justify;text-align-last: center;margin: 0;font-size: 12px;}
+.logo{visibility: hidden;display: block;width:fit-content;width: 25%;border-radius: 100%;border: 4px solid var(--secondary-color);position: sticky;z-index: 2;}
+.logo-visible{visibility: visible;margin:3vh auto 2vh;}
+.logo-banner{margin:-8vh auto 2vh;}
+.loader-wrap{display: none;position: fixed;z-index: 10;top: 0;left: 0;width: 100%;height: 100vh;
+background-color:var(--primary-color);backdrop-filter:blur(8px);
+  -webkit-backdrop-filter: blur(8px);}
+.loader-wrap-visible{display: flex;align-items: center;justify-content: center;}
+.loader{width: 40%;border-radius: 100%;border: 2px solid var(--secondary-color);}
+.banner{overflow: hidden;display: none;align-items: center;height:30vh;width: 100%;border-bottom: 4px solid var(--secondary-color);}
+.banner-visible{display: flex;}
+.banner img{width: 100%;height: 100%;}
+.offer{display: none;position: fixed;top: 0;left: 0;width: 100%;height: 100vh;
+align-items: center;justify-content: center;}
+.offer-visible{display: flex;z-index: 3;}
+.offer-img{width: 80%;border-radius: 20px;border: 3px solid var(--secondary-color);}
+
+/* section titles used above categories + starred rail */
+.section-title{color: var(--title-color);text-align: center;margin: 4vh 0 2vh;font-size: 20px;letter-spacing: .5px;}
+.cats-title{margin-top: 2vh;}
+
+/* Category grid - eshop tiles (image-forward, label overlay) */
+.categories{display: flex;flex-wrap: wrap;padding: 0 5%;gap:4%;align-items: stretch;justify-content: center;row-gap:4%;}
+.category{
+    position: relative;
+    display: flex;flex-direction: column;
+    justify-content: flex-end;
+    width:46%;
+    aspect-ratio: 3/4;
+    border: 2px solid var(--secondary-color);
+    border-radius: 15px;
+    overflow: hidden;
+    background-color: var(--category-primary);
+}
+.category img{width: 100%;height: 100%;object-fit: cover;position: absolute;top:0;left:0;}
+.cat-svg-cont{background-color: var(--category-primary);width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
+.cat-svg-cont svg{width: 50%;height: auto;display:block;}
+h2{color: var(--title-color);margin: 3vh 0 1vh;}
+.category h2{
+  position:relative;z-index:2;
+  color: var(--primary-color);text-align: center;background-color: var(--secondary-color);
+  padding: 6% 4%;margin: 0;line-height: 1.1;font-size:15px;
+}
+.socialmedia{display: flex;align-items: center;justify-content: center;gap: 5%;margin:2vh 0;}
+.media-link{width: 12%;}
+.feedback-content{width:60%;}
+table{color: var(--title-color);}
+table,.feedback-content{padding:5%;border-radius: 15px;border: 3px solid var(--secondary-color);}
+th{text-align: left;}
+.submit{color: var(--text-color);background-color: var(--secondary-color);border-radius: 15px;padding: 3% 5%;margin-top: 2vh;}
+.feedback-msg{color: var(--title-color);font-size: 13px;margin: 1vh 0 0;text-align: center;}
+input,textarea{color:var(--title-color);border: 3px solid var(--secondary-color);border-radius: 15px;outline: none;padding: 5%;background-color: var(--primary-color);}
+.feedback,.openclose,.feedback-content,.country-branch{
+    display: flex;flex-direction: column;
+    align-items: center;justify-content: center;
+}
+.star-rating {
+  display: inline-flex;
+  font-size: 2rem;
+  cursor: pointer;
+}
+.star-rating span {
+  color: #ccc;
+  transition: color 0.2s;
+}
+.star-rating span.hover,
+.star-rating span.selected {
+  color: gold;
+}
+.country-branch h2{margin-bottom: 0;}
+.branch{display: flex;gap: 10%;justify-content: center;}
+.branch a{background-color: var(--secondary-color);border-radius: 30px;color: var(--text-color);padding: 8px;}
+tr.today>*{border-bottom:3px solid var(--secondary-color);}.closed{opacity: .8;}
+.hidden{display: none;}
+.country-branch h3{color: var(--title-color);
+margin: 1vh 0 .5vh;
+}
+body {position: static !important;}#lang-switcher{position: absolute;top: 0;right: 0;}
+.skiptranslate,#goog-gt-tt{display: none !important;}
+
+/* Starred / featured horizontal rail */
+.starred-wrap{margin: 2vh 0;}
+.starred-scroll{display:flex;gap:4%;overflow-x:auto;padding: 0 5% 2vh;scroll-snap-type:x mandatory;}
+.starred-scroll::-webkit-scrollbar{display:none;}
+.starred-card{
+  scroll-snap-align:start;flex: 0 0 42%;
+  border: 2px solid var(--secondary-color);border-radius: 15px;overflow: hidden;
+  background-color: var(--category-primary);display:flex;flex-direction:column;
+}
+.starred-card .starred-img-wrap{position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;}
+.starred-card img{width:100%;height:100%;object-fit:cover;display:block;}
+.starred-ribbon{position:absolute;top:0;left:0;z-index:2;background: var(--secondary-color);color: var(--primary-color);font-size:11px;font-weight:700;padding: 4% 8%;border-bottom-right-radius: 10px;}
+.starred-info{padding: 4%;}
+.starred-info h3{margin:0 0 1vh;font-size:14px;color: var(--title-color);}
+.starred-info .price{background: none;color: var(--secondary-color);font-weight:700;padding:0;}
+
+@media only screen and (min-width: 600px) {
+.logo{width:20%;}.bio-text{font-size: 16px;padding-bottom: 2%;}
+.category{width:22%;}.loader{width:25%;}
+.media-link{width:8%;}.feedback-content{width:35%;}.offer-img{width: 60%;}
+.starred-card{flex: 0 0 26%;}
+}
+@media only screen and (min-width: 992px) {
+.banner{height:auto;}
+.banner img{width: 40%;margin: 0 auto;}
+.branch a{font-size: 20px;padding: 8% 12%;}
+.logo{width:10%;}
+.category{width:14%;}table,.feedback-content{padding:3%;}
+.media-link{width:4%;}.feedback-content{width:20%;}.offer-img{width: 40%;}.loader{width:15%;}
+.starred-card{flex: 0 0 16%;}
+.categories,.starred-scroll{cursor: default;}
+.category,.starred-card{cursor: pointer;}
+}
+@media only screen and (min-width: 1700px) {.feedback-content{width:15%;}.loader{width:10%;}
+.starred-card{flex: 0 0 12%;}
+}

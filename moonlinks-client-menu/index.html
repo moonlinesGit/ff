@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +8,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Your Restaurant Menu | MOON LINKS</title>
-  <meta name="description" content="Discover our menu with delicious dishes, offers, and online ordering options. Fast, easy, and optimized for all devices.">
+  <meta name="description"
+    content="Discover our menu with delicious dishes, offers, and online ordering options. Fast, easy, and optimized for all devices.">
   <meta name="keywords" content="restaurant, menu, food, online ordering, MOON LINKS, delivery, cafe, drinks, desserts">
 
   <meta name="author" content="MOON LINKS Agency">
@@ -19,23 +21,25 @@
 
   <!-- Open Graph / Facebook -->
   <meta property="og:title" content="Your Restaurant Menu | MOON LINKS">
-  <meta property="og:description" content="Discover our menu with delicious dishes, offers, and online ordering options.">
+  <meta property="og:description"
+    content="Discover our menu with delicious dishes, offers, and online ordering options.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://menu.moonlinks.me/">
   <meta property="og:image" content="https://menu.moonlinks.me/images/icon.png">
   <meta property="og:site_name" content="MOON LINKS">
 
- <meta name="theme-color" content="#6c63ff">
+  <meta name="theme-color" content="#6c63ff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="MOON LINKS Menu">
 
- <!-- Preconnect / DNS Prefetch for Performance -->
+  <!-- Preconnect / DNS Prefetch for Performance -->
   <link rel="preconnect" href="https://api.moonlinks.me">
   <link rel="dns-prefetch" href="https://api.moonlinks.me">
 
   <!-- Stylesheets -->
-    <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <div class="loader-wrap"><img src="" alt="" class="loader"></div>
   <div class="offer">
@@ -43,7 +47,7 @@
   </div>
   <div class="banner"><img src="" alt=""></div>
   <img src="" class="logo">
-    <div class="socialmedia">
+  <div class="socialmedia">
 
   </div>
   <div class="bio"></div>
@@ -55,22 +59,62 @@
   <div class="feedback hidden">
     <h2>FEEDBACK</h2>
     <div class="feedback-content">
-    <input name="name" type="text" placeholder="Name">
-    <div class="star-rating" id="starRating">
-  <span data-value="1">&#9733;</span>
-  <span data-value="2">&#9733;</span>
-  <span data-value="3">&#9733;</span>
-  <span data-value="4">&#9733;</span>
-  <span data-value="5">&#9733;</span>
-</div>
+      <input name="name" type="text" placeholder="Name">
+      <div class="star-rating" id="starRating">
+        <span data-value="1">&#9733;</span>
+        <span data-value="2">&#9733;</span>
+        <span data-value="3">&#9733;</span>
+        <span data-value="4">&#9733;</span>
+        <span data-value="5">&#9733;</span>
+      </div>
 
-<textarea name="review" id="review" placeholder="Review Details (*Optional)"></textarea>
-<a href="" class="submit">Submit</a>
-</div>
+      <textarea name="review" id="review" placeholder="Review Details (*Optional)"></textarea>
+      <a onclick="review()" class="submit">Submit</a>
+    </div>
   </div>
   <div class="country-branch">
-
   </div>
-    <script src="main.js"></script>
+  <script src="main.js"></script>
+  <script>
+    let selectedRating = 0;
+
+    document.querySelectorAll('#starRating span').forEach(star => {
+      star.addEventListener('click', () => {
+        selectedRating = parseInt(star.getAttribute('data-value'));
+        document.querySelectorAll('#starRating span').forEach((s, i) => {
+          s.style.color = i < selectedRating ? '#f5a623' : '#ccc';
+        });
+      });
+    });
+    function review() {
+      const menuName = window.location.hostname.toString().split('.')[0];
+      fetch('https://api.moonlinks.me/api/menu/client-review', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          menuName,
+          name: document.querySelector('.feedback input').value,
+          rating: selectedRating,
+          desc: document.querySelector('.feedback textarea').value,
+        })
+      }).then(response => {
+        if (!response.ok) throw new Error('Network response was not ok')
+        return response.json()
+      })
+        .then(data => {
+          console.log('feedback sent')
+          document.querySelector('.feedback input').value=''
+          document.querySelector('.feedback textarea').value=''
+          document.querySelector('.feedback .submit').innerText='Thank You!'
+          document.querySelector('.feedback .submit').style.pointerEvents = 'none'
+          selectedRating = 0
+          document.querySelectorAll('#starRating span').forEach((s) => {
+          s.style.color ='#ccc';
+        });
+        })
+        .catch(error => console.error('Error fetching menu:', error));
+    }
+  </script>
 </body>
+
 </html>

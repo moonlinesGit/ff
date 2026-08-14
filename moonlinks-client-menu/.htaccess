@@ -1,0 +1,12 @@
+# Enable mod_rewrite
+RewriteEngine On
+
+# 1️⃣ Remove .html extension from URLs
+# If the requested URL doesn't match a file or directory
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+# Rewrite /pagename to /pagename.html
+RewriteRule ^([^/]+)/?$ $1.html [L]
+
+# 2️⃣ Ensure index.html is the default for directories
+DirectoryIndex index.html
